@@ -1,330 +1,529 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="NsCjIdJ8ZunQBvHqDu9uLkr0hQ3fWSzFgqZRwCeGf-o" />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="NsCjIdJ8ZunQBvHqDu9uLkr0hQ3fWSzFgqZRwCeGf-o" />
+    <title>خطة تسويق Samo Alfakha - الرياض 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        brand: {
+                            emerald: '#10b981',
+                            gold: '#f59e0b',
+                            cyan: '#06b6d4',
+                            blue: '#38bdf8',
+                            purple: '#8b5cf6',
+                            orange: '#d97706', /* لون سامو الفاكهة */
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #020617; 
+            color: #f1f5f9; 
+            scroll-behavior: smooth;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 20%);
+        }
 
-    :root {
-      --bg-dark: #0a0f1a;
-      --bg-card: #111827;
-      --text-primary: #ffffff;
-      --text-secondary: #9ca3af;
-      --accent: #d97706; /* اللون الذهبي الموحد */
-      --border: #1f2937;
-    }
+        .glass-panel { 
+            background: rgba(30, 41, 59, 0.4); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 1.5rem;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+        .section-card {
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            border-color: rgba(217, 119, 6, 0.3);
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateY(-5px);
+        }
 
-    body { 
-      font-family: 'Cairo', sans-serif; 
-      background-color: var(--bg-dark); 
-      color: var(--text-primary); 
-      line-height: 1.6;
-      padding-bottom: 50px;
-    }
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    /* العلامة المائية العائمة */
-    .watermark {
-      position: fixed;
-      bottom: 30px;
-      left: 30px;
-      width: 70px;
-      height: 70px;
-      opacity: 0.2;
-      z-index: 9999;
-      transition: opacity 0.3s ease;
-      background: url('https://i.ibb.co/9Q4yt1p/file.jpg') no-repeat center center;
-      background-size: contain;
-      cursor: pointer;
-    }
-    .watermark:hover { opacity: 0.6; }
+        .accent-line {
+            height: 4px;
+            width: 60px;
+            background: linear-gradient(90deg, #d97706, transparent);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+        }
 
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
 
-    /* الشعار العلوي */
-    .top-logo { text-align: center; margin-bottom: 30px; }
-    .top-logo img { width: 100px; border-radius: 8px; }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-    .hero { 
-      border: 1px solid var(--accent);
-      border-radius: 12px; 
-      padding: 3rem 1.5rem; 
-      margin-bottom: 3rem; 
-      text-align: center;
-      background: linear-gradient(180deg, rgba(217,119,6,0.05) 0%, rgba(10,15,26,0) 100%);
-    }
-    .hero-title { font-size: 26px; font-weight: 700; margin-bottom: 12px; color: var(--accent); }
-    .hero-sub { font-size: 15px; color: var(--text-secondary); max-width: 550px; margin: 0 auto; }
-    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; justify-content: center; }
-    .badge { border: 1px solid var(--border); border-radius: 4px; padding: 4px 12px; font-size: 12px; color: var(--text-secondary); }
-
-    .section-title { 
-      font-size: 18px; 
-      font-weight: 700; 
-      color: var(--text-primary); 
-      margin: 3.5rem 0 1.5rem; 
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 2rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 16px; margin-bottom: 2rem; }
-    
-    .card { 
-      background: var(--bg-card); 
-      border: 1px solid var(--border); 
-      border-radius: 8px; 
-      padding: 1.5rem; 
-    }
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
-    .card-body { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
-
-    .table-container { overflow-x: auto; margin-bottom: 2rem; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: right; }
-    th { color: var(--accent); padding: 15px; font-weight: 700; border-bottom: 2px solid var(--border); background: rgba(255,255,255,0.02); }
-    td { padding: 15px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
-    
-    .tag { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 2px 8px; font-size: 11px; margin: 2px; }
-
-    .campaign-card { 
-      border-right: 3px solid var(--accent);
-      background: var(--bg-card);
-      padding: 1.5rem;
-      margin-bottom: 1.2rem;
-      border-radius: 4px;
-    }
-    .campaign-name { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; }
-    .campaign-sub { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
-
-    .budget-bar-bg { height: 4px; background: var(--border); width: 100%; margin-top: 8px; }
-    .budget-bar-fill { height: 100%; background: var(--accent); }
-
-    .timeline-item { position: relative; padding-right: 25px; margin-bottom: 1.5rem; border-right: 1px solid var(--border); }
-    .timeline-dot { position: absolute; right: -5px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    
-    .highlight-box { 
-      background: rgba(217,119,6,0.05); 
-      border: 1px solid var(--accent);
-      padding: 1.5rem; 
-      margin: 2rem 0; 
-      font-size: 14px;
-      line-height: 1.8;
-      border-radius: 8px;
-    }
-
-    .metric { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; text-align: center; }
-    .metric-val { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
-    .metric-label { font-size: 12px; color: var(--text-secondary); }
-
-    footer {
-      text-align: center;
-      margin-top: 5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-    .footer-logo { width: 80px; margin-bottom: 10px; opacity: 0.6; }
-    .copyright { font-size: 12px; color: var(--text-secondary); letter-spacing: 0.5px; }
-
-    ul { list-style: none; }
-    ul li { position: relative; padding-right: 18px; margin-bottom: 5px; }
-    ul li::before { content: "←"; color: var(--accent); position: absolute; right: 0; font-size: 12px; }
-
-    @media (max-width: 768px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
-  </style>
-  <title>خطة تسويق Samo Alfakha - الرياض 2026</title>
+        /* العلامة المائية */
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            opacity: 0.2;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+            background: url('https://i.ibb.co/9Q4yt1p/file.jpg') no-repeat center center;
+            background-size: contain;
+            cursor: pointer;
+        }
+        .watermark:hover { opacity: 0.6; }
+    </style>
 </head>
-<body>
+<body class="overflow-x-hidden">
 
-  <a href="https://richline.sa/" target="_blank" class="watermark"></a>
+    <a href="https://richline.sa/" target="_blank" class="watermark" title="Richline Agency"></a>
 
-  <div class="container">
-    
-    <div class="top-logo">
-      <img src="https://i.ibb.co/9Q4yt1p/file.jpg" alt="Richline Agency">
-    </div>
+    <!-- Header Section -->
+    <header class="relative flex flex-col justify-center items-center text-center px-6 overflow-hidden pt-20 pb-10">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-orange/10 blur-[120px] rounded-full -z-10 animate-pulse-slow"></div>
+        
+        <div class="relative group mb-8 bg-white/5 p-6 rounded-3xl backdrop-blur-sm border border-white/10 shadow-lg shadow-brand-orange/5">
+            <img src="https://iili.io/BgGfg3P.png" alt="Samo Alfakha Logo" class="relative h-32 w-auto rounded-xl animate-float object-contain">
+            <a href="https://samoalfakha.com/site/" target="_blank" class="absolute inset-0 rounded-3xl"></a>
+        </div>
+        
+        <div class="space-y-4 max-w-4xl relative z-10">
+            <h1 class="text-brand-orange font-bold text-3xl md:text-5xl mt-4 leading-tight">الخطة التسويقية للحملات الإعلانية</h1>
+            <p class="text-slate-300 max-w-2xl mx-auto mt-4 text-lg md:text-xl font-medium">
+                متجر Samo Alfakha – السوق السعودي (الرياض)
+                <br>
+                <span class="text-sm text-slate-400 font-normal">استراتيجية النمو والانتشار 2026</span>
+            </p>
 
-    <div class="hero">
-      <h1 class="hero-title">الخطة التسويقية للحملات الإعلانية</h1>
-      <p class="hero-sub">متجر Samo Alfakha – السوق السعودي (الرياض) · استراتيجية النمو والانتشار 2026</p>
-      <div class="hero-badges">
-        <span class="badge">السوق: الرياض</span>
-        <span class="badge">القطاع: خضار وفواكه طازجة</span>
-        <span class="badge">الهدف: Brand Authority</span>
-        <span class="badge">2026 / 2027</span>
-      </div>
-    </div>
+            <div class="flex flex-wrap gap-3 justify-center mt-6">
+                <span class="bg-navy-800/80 border border-white/10 text-slate-300 px-4 py-1.5 rounded-full text-sm backdrop-blur-sm">📍 السوق: الرياض</span>
+                <span class="bg-navy-800/80 border border-white/10 text-slate-300 px-4 py-1.5 rounded-full text-sm backdrop-blur-sm">🍎 القطاع: خضار وفواكه طازجة</span>
+                <span class="bg-navy-800/80 border border-white/10 text-brand-orange px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-sm">🎯 الهدف: Brand Authority</span>
+            </div>
+        </div>
+    </header>
 
-    <div class="section-title">1. نظرة عامة على السوق</div>
-    <div class="highlight-box">
-      يشهد سوق توصيل الخضار والفواكه في الرياض نموًا واضحًا نتيجة زيادة الاعتماد على الشراء أونلاين، ارتفاع الطلب على المنتجات الطازجة، وانتشار ثقافة الاشتراكات الأسبوعية. هناك فرصة قوية للتميز من خلال <strong>سرعة التوصيل، جودة التغليف، وبناء Brand موثوق.</strong>
-    </div>
+    <main class="container mx-auto px-6 max-w-6xl pb-24 space-y-24 mt-8 md:mt-12">
 
-    <div class="section-title">2. تحليل المنافسين</div>
-    <div class="table-container">
-      <table>
-        <thead>
-          <tr>
-            <th>المنافس</th>
-            <th>نقاط القوة</th>
-            <th>نقاط الضعف</th>
-            <th>الفرصة المتاحة</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Kumquaty</strong></td>
-            <td>تنوع كبير في المنتجات، واجهة متجر سهلة، تركيز على الـ Convenience.</td>
-            <td>محتوى تسويقي محدود، غياب البراند العاطفي، لا يبرز الفرق الحقيقي في الجودة.</td>
-            <td>التفوق عبر إبراز الجودة وتصوير احترافي يوضح الـ Freshness.</td>
-          </tr>
-          <tr>
-            <td><strong>HasSeal (حصيل)</strong></td>
-            <td>توفر يومي (24 ساعة)، تجربة تقليدية موثوقة، تقييم 3.6.</td>
-            <td>تجربة مستخدم عادية، ضعف الهوية البصرية، غياب التميز في الرسائل التسويقية.</td>
-            <td>تحسين تجربة الطلب أونلاين وتوضيح مصدر المنتجات بدقة.</td>
-          </tr>
-          <tr>
-            <td><strong>Sharbatly Club</strong></td>
-            <td>سمعة تاريخية قوية، منتجات Premium، تقييم 4.2، ثقة عالية.</td>
-            <td>أسعار مرتفعة، لا يستهدف الباحثين عن التوفير، غياب العروض المستمرة.</td>
-            <td>تقديم جودة قريبة بسعر أفضل مع عروض وتوصيل أسرع.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+        <!-- Section 1 & 3: Market Overview & Gap -->
+        <section class="reveal space-y-8">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black opacity-20 text-brand-emerald">01</span>
+                <div>
+                    <h2 class="text-2xl font-black text-white">نظرة عامة والفرصة المتاحة (Market Gap)</h2>
+                    <div class="accent-line !bg-gradient-to-r !from-brand-emerald !to-transparent"></div>
+                </div>
+            </div>
 
-    <div class="section-title">3. الفرصة في السوق (Market Gap)</div>
-    <div class="card">
-      <p class="card-body">من تحليل المنافسين يتضح وجود فرصة قوية لمتجر Samo Alfakha في: تقديم تجربة شراء أسهل، توفير منتجات طازجة يومياً بأسعار تنافسية، تقديم عروض جذابة، وبناء علاقة طويلة الأمد مع العميل عبر التوصيل السريع.</p>
-    </div>
+            <div class="bg-gradient-to-r from-brand-emerald/20 to-brand-emerald/5 border border-brand-emerald/30 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 shadow-lg shadow-brand-emerald/10">
+                <div class="bg-brand-emerald/20 p-4 rounded-full text-4xl">📈</div>
+                <div>
+                    <h3 class="text-brand-emerald font-black text-xl mb-3">نمو متسارع في سوق الرياض</h3>
+                    <p class="text-white text-base leading-relaxed mb-4">
+                        يشهد سوق توصيل الخضار والفواكه في الرياض نموًا واضحًا نتيجة زيادة الاعتماد على الشراء أونلاين، وارتفاع الطلب على المنتجات الطازجة، وانتشار ثقافة الاشتراكات الأسبوعية.
+                    </p>
+                    <div class="bg-navy-900/50 p-4 rounded-xl border border-white/5">
+                        <p class="text-sm text-slate-300">
+                            <strong class="text-brand-gold">الفرصة المتاحة:</strong> من تحليل السوق، يتضح وجود فرصة قوية لمتجر Samo Alfakha في تقديم تجربة شراء أسهل، توفير منتجات طازجة يومياً بأسعار تنافسية، وبناء علاقة طويلة الأمد مع العميل عبر التوصيل السريع لملء الفجوة التي يتركها المنافسون.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <div class="section-title">4. الميزة التنافسية المقترحة (USP)</div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-title">الجودة والاختيار</div>
-        <p class="card-body">منتجات طازجة يتم اختيارها بعناية فائقة وتغليف احترافي يحافظ على الجودة.</p>
-      </div>
-      <div class="card">
-        <div class="card-title">السرعة والكفاءة</div>
-        <p class="card-body">سرعة تجهيز الطلب وتوصيل فوري داخل الرياض مع خدمة عملاء سريعة.</p>
-      </div>
-      <div class="card">
-        <div class="card-title">تجربة المستخدم</div>
-        <p class="card-body">تجربة شراء سهلة عبر الجوال مع عروض مستمرة ومغرية.</p>
-      </div>
-    </div>
+        <!-- Section 2: Competitor Analysis -->
+        <section class="reveal space-y-8">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black opacity-20 text-brand-cyan">02</span>
+                <div>
+                    <h2 class="text-2xl font-black text-white">تحليل المنافسين</h2>
+                    <div class="accent-line !bg-gradient-to-r !from-brand-cyan !to-transparent"></div>
+                </div>
+            </div>
 
-    <div class="section-title">5. أهداف الحملات الإعلانية</div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">أهداف مباشرة</div>
-        <ul>
-          <li>زيادة عدد الطلبات والعملاء الجدد.</li>
-          <li>تحسين معدل التحويل (Conversion Rate).</li>
-          <li>زيادة متوسط قيمة الطلب (AOV).</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">أهداف استراتيجية</div>
-        <ul>
-          <li>بناء Brand قوي وموثوق في الرياض.</li>
-          <li>زيادة تكرار الشراء (Customer Retention).</li>
-          <li>رفع مستوى الثقة في جودة المتجر.</li>
-        </ul>
-      </div>
-    </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Kumquaty -->
+                <div class="glass-panel p-6 section-card border-t-4 border-t-brand-orange">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center justify-between">
+                        Kumquaty
+                        <span class="text-sm bg-brand-orange/20 text-brand-orange px-2 py-1 rounded">منافس</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-brand-emerald text-xs font-bold uppercase tracking-wider">نقاط القوة</span>
+                            <p class="text-slate-400 text-sm mt-1">تنوع كبير في المنتجات، واجهة متجر سهلة، تركيز على الـ Convenience.</p>
+                        </div>
+                        <div>
+                            <span class="text-red-400 text-xs font-bold uppercase tracking-wider">نقاط الضعف</span>
+                            <p class="text-slate-400 text-sm mt-1">محتوى تسويقي محدود، غياب البراند العاطفي، لا يبرز الفرق الحقيقي في الجودة.</p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10">
+                            <span class="text-brand-cyan text-xs font-bold uppercase tracking-wider">الفرصة المتاحة لنا</span>
+                            <p class="text-white text-sm mt-1">التفوق عبر إبراز الجودة وتصوير احترافي يوضح الـ Freshness.</p>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="section-title">6. الاستراتيجية الإعلانية عبر المنصات</div>
-    <div class="campaign-card">
-      <div class="campaign-name">Meta Ads (Instagram & Facebook)</div>
-      <p class="campaign-sub">الهدف: زيادة الطلبات المباشرة</p>
-      <p class="card-body">إطلاق حملات Conversion و Catalog Ads، مع إعادة استهداف (Retargeting) لسكان الرياض المهتمين بالأكل الصحي، العائلات، وربات المنازل.</p>
-    </div>
-    <div class="campaign-card">
-      <div class="campaign-name">Google Ads</div>
-      <p class="campaign-sub">الهدف: صيد الباحثين عن الخدمة</p>
-      <p class="card-body">استهداف كلمات مفتاحية مثل: "خضار طازج توصيل الرياض"، "متجر خضار اونلاين" عبر Search Ads و Performance Max.</p>
-    </div>
-    <div class="campaign-card">
-      <div class="campaign-name">TikTok Ads</div>
-      <p class="campaign-sub">الهدف: الوعي والوصول لجمهور جديد</p>
-      <p class="card-body">محتوى فيديو يعرض تجهيز الطلبات، جودة المنتجات، ومقارنات توضح الـ Freshness بشكل عفوي وسريع.</p>
-    </div>
+                <!-- HasSeal -->
+                <div class="glass-panel p-6 section-card border-t-4 border-t-brand-emerald">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center justify-between">
+                        HasSeal (حصيل)
+                        <span class="text-sm bg-brand-emerald/20 text-brand-emerald px-2 py-1 rounded">منافس</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-brand-emerald text-xs font-bold uppercase tracking-wider">نقاط القوة</span>
+                            <p class="text-slate-400 text-sm mt-1">توفر يومي (24 ساعة)، تجربة تقليدية موثوقة، تقييم 3.6.</p>
+                        </div>
+                        <div>
+                            <span class="text-red-400 text-xs font-bold uppercase tracking-wider">نقاط الضعف</span>
+                            <p class="text-slate-400 text-sm mt-1">تجربة مستخدم عادية، ضعف الهوية البصرية، غياب التميز في الرسائل التسويقية.</p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10">
+                            <span class="text-brand-cyan text-xs font-bold uppercase tracking-wider">الفرصة المتاحة لنا</span>
+                            <p class="text-white text-sm mt-1">تحسين تجربة الطلب أونلاين وتوضيح مصدر المنتجات بدقة.</p>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="section-title">7. Funnel الحملات الإعلانية</div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="card-body"><strong>Awareness:</strong> فيديو عرض المنتجات، طريقة اختيار الفواكه، وتعبئة الطلبات.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="card-body"><strong>Consideration:</strong> تقييمات العملاء، إبراز سرعة التوصيل، وجودة التغليف.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="card-body"><strong>Conversion:</strong> عرض خاص لأول طلب، عروض لفترة محدودة، وتوصيل سريع.</div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="card-body"><strong>Retargeting:</strong> استهداف زوار الموقع، من أضاف للسلة، والعملاء السابقين.</div>
-    </div>
+                <!-- Sharbatly Club -->
+                <div class="glass-panel p-6 section-card border-t-4 border-t-brand-purple">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center justify-between">
+                        Sharbatly Club
+                        <span class="text-sm bg-brand-purple/20 text-brand-purple px-2 py-1 rounded">منافس</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-brand-emerald text-xs font-bold uppercase tracking-wider">نقاط القوة</span>
+                            <p class="text-slate-400 text-sm mt-1">سمعة تاريخية قوية، منتجات Premium، تقييم 4.2، ثقة عالية.</p>
+                        </div>
+                        <div>
+                            <span class="text-red-400 text-xs font-bold uppercase tracking-wider">نقاط الضعف</span>
+                            <p class="text-slate-400 text-sm mt-1">أسعار مرتفعة، لا يستهدف الباحثين عن التوفير، غياب العروض المستمرة.</p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10">
+                            <span class="text-brand-cyan text-xs font-bold uppercase tracking-wider">الفرصة المتاحة لنا</span>
+                            <p class="text-white text-sm mt-1">تقديم جودة قريبة بسعر أفضل مع عروض وتوصيل أسرع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <div class="section-title">8. خطة المحتوى الإعلاني</div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-title">محتوى بيعي</div>
-        <p class="card-body">عرض المنتجات، الخصومات، وباقات الخضار الأسبوعية.</p>
-      </div>
-      <div class="card">
-        <div class="card-title">محتوى ثقة</div>
-        <p class="card-body">تصوير المنتجات الحقيقية، التغليف، وسرعة التجهيز.</p>
-      </div>
-      <div class="card">
-        <div class="card-title">محتوى تعليمي</div>
-        <p class="card-body">فوائد الفواكه، طرق الحفظ، ووصفات صحية.</p>
-      </div>
-    </div>
+        <!-- Section 4: USP -->
+        <section class="reveal space-y-8">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black opacity-20 text-brand-gold">03</span>
+                <div>
+                    <h2 class="text-2xl font-black text-white">الميزة التنافسية المقترحة (USP)</h2>
+                    <div class="accent-line !bg-gradient-to-r !from-brand-gold !to-transparent"></div>
+                </div>
+            </div>
 
-    <div class="section-title">9. مؤشرات قياس الأداء KPIs</div>
-    <div class="grid-3">
-      <div class="metric"><div class="metric-val">عدد الطلبات</div><div class="metric-label">Targeted Orders</div></div>
-      <div class="metric"><div class="metric-val">ROAS</div><div class="metric-label">عائد الإنفاق الإعلاني</div></div>
-      <div class="metric"><div class="metric-val">CAC</div><div class="metric-label">تكلفة الاستحواذ</div></div>
-      <div class="metric"><div class="metric-val">Retention</div><div class="metric-label">نسبة تكرار الشراء</div></div>
-      <div class="metric"><div class="metric-val">AOV</div><div class="metric-label">متوسط قيمة الطلب</div></div>
-      <div class="metric"><div class="metric-val">Conversion</div><div class="metric-label">معدل التحويل</div></div>
-    </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-panel p-6 section-card text-center">
+                    <div class="text-4xl mb-4 bg-brand-gold/10 w-16 h-16 mx-auto rounded-full flex items-center justify-center">🌟</div>
+                    <h3 class="text-lg font-bold text-brand-gold mb-2">الجودة والاختيار</h3>
+                    <p class="text-slate-400 text-sm">منتجات طازجة يتم اختيارها بعناية فائقة وتغليف احترافي يحافظ على الجودة العالية.</p>
+                </div>
+                <div class="glass-panel p-6 section-card text-center">
+                    <div class="text-4xl mb-4 bg-brand-blue/10 w-16 h-16 mx-auto rounded-full flex items-center justify-center">⚡</div>
+                    <h3 class="text-lg font-bold text-brand-blue mb-2">السرعة والكفاءة</h3>
+                    <p class="text-slate-400 text-sm">سرعة تجهيز الطلب وتوصيل فوري داخل الرياض مع فريق خدمة عملاء سريع الاستجابة.</p>
+                </div>
+                <div class="glass-panel p-6 section-card text-center">
+                    <div class="text-4xl mb-4 bg-brand-emerald/10 w-16 h-16 mx-auto rounded-full flex items-center justify-center">📱</div>
+                    <h3 class="text-lg font-bold text-brand-emerald mb-2">تجربة المستخدم</h3>
+                    <p class="text-slate-400 text-sm">تجربة شراء سهلة وسلسة عبر الجوال مع توفير عروض مستمرة ومغرية للعملاء.</p>
+                </div>
+            </div>
+        </section>
 
-    <div class="section-title">10. أفكار إعلانات قوية</div>
-    <div class="card">
-      <ul>
-        <li>فيديو "من السوق إلى باب منزلك" (رحلة المنتج).</li>
-        <li>الفرق بين الفريش والعادي (مقارنة بصرية).</li>
-        <li>تجهيز الطلب خلال دقائق (Speed Action).</li>
-        <li>تجارب عملاء حقيقيين (Social Proof).</li>
-      </ul>
-    </div>
+        <!-- Section 5 & 9: Objectives and KPIs -->
+        <section class="reveal space-y-8">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black opacity-20 text-white">04</span>
+                <div>
+                    <h2 class="text-2xl font-black text-white">الأهداف ومؤشرات الأداء (KPIs)</h2>
+                    <div class="accent-line !bg-gradient-to-r !from-white !to-transparent"></div>
+                </div>
+            </div>
 
-    <div class="section-title">11. خطة تحسين الأداء</div>
-    <div class="highlight-box">
-      يتم تحسين الحملات بشكل أسبوعي من خلال تحليل الإعلانات الأعلى أداءً، إيقاف الإعلانات الضعيفة، اختبار تصاميم جديدة (A/B Testing)، وتحسين صفحات الهبوط لرفع معدل التحويل.
-    </div>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-panel p-6 border-r-4 border-r-brand-cyan flex gap-4">
+                    <div class="text-2xl">🎯</div>
+                    <div>
+                        <h4 class="text-white font-bold mb-3 text-lg">أهداف مباشرة</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><span class="text-brand-cyan">✔</span> زيادة عدد الطلبات والعملاء الجدد.</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-cyan">✔</span> تحسين معدل التحويل (Conversion Rate).</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-cyan">✔</span> زيادة متوسط قيمة الطلب (AOV).</li>
+                        </ul>
+                    </div>
+                </div>
 
-    <footer>
-      <img src="https://i.ibb.co/9Q4yt1p/file.jpg" alt="Richline Agency" class="footer-logo">
-      <p class="copyright">ALL RIGHTS RESERVED TO <strong>RICHLINE AGENCY</strong> &copy; 2026</p>
+                <div class="glass-panel p-6 border-r-4 border-r-brand-purple flex gap-4">
+                    <div class="text-2xl">🏆</div>
+                    <div>
+                        <h4 class="text-white font-bold mb-3 text-lg">أهداف استراتيجية</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><span class="text-brand-purple">✔</span> بناء Brand قوي وموثوق في الرياض.</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-purple">✔</span> زيادة تكرار الشراء (Customer Retention).</li>
+                            <li class="flex items-center gap-2"><span class="text-brand-purple">✔</span> رفع مستوى الثقة في جودة المتجر.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIs Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="glass-panel p-4 text-center border border-white/5">
+                    <div class="text-2xl font-black text-brand-orange mb-1">الطلبات</div>
+                    <div class="text-xs text-slate-400">Targeted Orders</div>
+                </div>
+                <div class="glass-panel p-4 text-center border border-white/5">
+                    <div class="text-2xl font-black text-brand-cyan mb-1">ROAS</div>
+                    <div class="text-xs text-slate-400">عائد الإنفاق</div>
+                </div>
+                <div class="glass-panel p-4 text-center border border-white/5">
+                    <div class="text-2xl font-black text-brand-emerald mb-1">CAC</div>
+                    <div class="text-xs text-slate-400">تكلفة الاستحواذ</div>
+                </div>
+                <div class="glass-panel p-4 text-center border border-white/5">
+                    <div class="text-2xl font-black text-brand-purple mb-1">Retention</div>
+                    <div class="text-xs text-slate-400">تكرار الشراء</div>
+                </div>
+                <div class="glass-panel p-4 text-center border border-white/5">
+                    <div class="text-2xl font-black text-brand-gold mb-1">AOV</div>
+                    <div class="text-xs text-slate-400">متوسط قيمة الطلب</div>
+                </div>
+                <div class="glass-panel p-4 text-center border border-white/5">
+                    <div class="text-2xl font-black text-white mb-1">Conv.</div>
+                    <div class="text-xs text-slate-400">معدل التحويل</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Platforms & Strategy -->
+        <section class="reveal space-y-8">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black opacity-20 text-brand-orange">05</span>
+                <div>
+                    <h2 class="text-2xl font-black text-white">الاستراتيجية الإعلانية عبر المنصات</h2>
+                    <div class="accent-line !bg-gradient-to-r !from-brand-orange !to-transparent"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Meta / IG -->
+                <div class="glass-panel p-6 section-card border-t-4 border-t-pink-500 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-5">
+                        <svg class="w-32 h-32 text-pink-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-white z-10">Meta Ads</h3>
+                    </div>
+                    <p class="text-pink-400 text-sm font-bold mb-3 z-10 relative">الهدف: زيادة الطلبات المباشرة</p>
+                    <p class="text-sm text-slate-300 relative z-10">إطلاق حملات Conversion و Catalog Ads، مع إعادة استهداف (Retargeting) لسكان الرياض المهتمين بالأكل الصحي، العائلات، وربات المنازل.</p>
+                </div>
+
+                <!-- Google Ads -->
+                <div class="glass-panel p-6 section-card border-t-4 border-t-blue-500 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-5">
+                        <svg class="w-32 h-32 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-white z-10">Google Ads</h3>
+                    </div>
+                    <p class="text-blue-400 text-sm font-bold mb-3 z-10 relative">الهدف: صيد الباحثين عن الخدمة</p>
+                    <p class="text-sm text-slate-300 relative z-10">استهداف كلمات مفتاحية مثل: "خضار طازج توصيل الرياض"، "متجر خضار اونلاين" عبر Search Ads و Performance Max للوصول للعميل الجاهز.</p>
+                </div>
+
+                <!-- TikTok -->
+                <div class="glass-panel p-6 section-card border-t-4 border-t-white relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-5">
+                        <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-white z-10">TikTok Ads</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm font-bold mb-3 z-10 relative">الهدف: الوعي والوصول لجمهور جديد</p>
+                    <p class="text-sm text-slate-400 relative z-10">محتوى فيديو يعرض تجهيز الطلبات، جودة المنتجات، ومقارنات توضح الـ Freshness بشكل عفوي وسريع يجذب الانتباه.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7 & 8: Funnel & Content Plan -->
+        <section class="reveal space-y-8">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black opacity-20 text-brand-blue">06</span>
+                <div>
+                    <h2 class="text-2xl font-black text-white">مسار التحويل (Funnel) وخطة المحتوى</h2>
+                    <div class="accent-line !bg-gradient-to-r !from-brand-blue !to-transparent"></div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Funnel Timeline -->
+                <div class="glass-panel p-8 lg:col-span-5 border border-white/10 relative">
+                    <h4 class="text-brand-blue font-bold mb-8 text-xl">مسار العميل (Funnel)</h4>
+                    <div class="absolute right-10 top-20 bottom-10 w-0.5 bg-brand-blue/30"></div>
+                    
+                    <div class="space-y-8 relative">
+                        <div class="relative pr-8">
+                            <div class="absolute right-[-24px] top-1 w-4 h-4 rounded-full bg-brand-blue shadow-[0_0_10px_rgba(56,189,248,0.8)] z-10 border-4 border-navy-900"></div>
+                            <h5 class="text-white font-bold mb-1">1. الوعي (Awareness)</h5>
+                            <p class="text-slate-400 text-sm">فيديو عرض المنتجات، طريقة اختيار الفواكه، وتعبئة الطلبات.</p>
+                        </div>
+                        <div class="relative pr-8">
+                            <div class="absolute right-[-24px] top-1 w-4 h-4 rounded-full bg-brand-cyan shadow-[0_0_10px_rgba(6,182,212,0.8)] z-10 border-4 border-navy-900"></div>
+                            <h5 class="text-white font-bold mb-1">2. الاهتمام (Consideration)</h5>
+                            <p class="text-slate-400 text-sm">تقييمات العملاء، إبراز سرعة التوصيل، وجودة التغليف.</p>
+                        </div>
+                        <div class="relative pr-8">
+                            <div class="absolute right-[-24px] top-1 w-4 h-4 rounded-full bg-brand-emerald shadow-[0_0_10px_rgba(16,185,129,0.8)] z-10 border-4 border-navy-900"></div>
+                            <h5 class="text-white font-bold mb-1">3. التحويل (Conversion)</h5>
+                            <p class="text-slate-400 text-sm">عرض خاص لأول طلب، عروض لفترة محدودة، وتوصيل سريع.</p>
+                        </div>
+                        <div class="relative pr-8">
+                            <div class="absolute right-[-24px] top-1 w-4 h-4 rounded-full bg-brand-gold shadow-[0_0_10px_rgba(245,158,11,0.8)] z-10 border-4 border-navy-900"></div>
+                            <h5 class="text-white font-bold mb-1">4. إعادة الاستهداف (Retargeting)</h5>
+                            <p class="text-slate-400 text-sm">استهداف زوار الموقع، من أضاف للسلة، والعملاء السابقين.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Plan & Ad Ideas -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Content Plan Cards -->
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div class="bg-navy-800/60 p-5 rounded-xl border border-white/5 hover:border-brand-orange/50 transition">
+                            <div class="text-2xl mb-2">🛒</div>
+                            <h5 class="text-white font-bold text-sm mb-2">محتوى بيعي</h5>
+                            <p class="text-xs text-slate-400">عرض المنتجات، الخصومات، وباقات الخضار الأسبوعية.</p>
+                        </div>
+                        <div class="bg-navy-800/60 p-5 rounded-xl border border-white/5 hover:border-brand-emerald/50 transition">
+                            <div class="text-2xl mb-2">🛡️</div>
+                            <h5 class="text-white font-bold text-sm mb-2">محتوى ثقة</h5>
+                            <p class="text-xs text-slate-400">تصوير المنتجات الحقيقية، التغليف، وسرعة التجهيز.</p>
+                        </div>
+                        <div class="bg-navy-800/60 p-5 rounded-xl border border-white/5 hover:border-brand-cyan/50 transition">
+                            <div class="text-2xl mb-2">💡</div>
+                            <h5 class="text-white font-bold text-sm mb-2">محتوى تعليمي</h5>
+                            <p class="text-xs text-slate-400">فوائد الفواكه، طرق الحفظ، ووصفات صحية للمنزل.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ad Ideas List -->
+                    <div class="glass-panel p-6 border border-brand-orange/20">
+                        <h4 class="text-brand-orange font-bold mb-4 flex items-center gap-2 text-lg">
+                            <span>🎬</span> أفكار إعلانات قوية للتنفيذ
+                        </h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-slate-300 text-sm bg-navy-900/40 p-3 rounded-lg border border-white/5">
+                                <span class="text-brand-orange mt-1">▪</span>
+                                <p><strong>رحلة المنتج:</strong> فيديو "من السوق إلى باب منزلك" يوضح العناية بالمنتجات.</p>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300 text-sm bg-navy-900/40 p-3 rounded-lg border border-white/5">
+                                <span class="text-brand-orange mt-1">▪</span>
+                                <p><strong>مقارنة بصرية:</strong> الفرق بين جودة (الفريش) لدينا والعادي في الأسواق الأخرى.</p>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300 text-sm bg-navy-900/40 p-3 rounded-lg border border-white/5">
+                                <span class="text-brand-orange mt-1">▪</span>
+                                <p><strong>Speed Action:</strong> تصوير سريع لعملية تجهيز الطلب وتغليفه خلال دقائق.</p>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300 text-sm bg-navy-900/40 p-3 rounded-lg border border-white/5">
+                                <span class="text-brand-orange mt-1">▪</span>
+                                <p><strong>Social Proof:</strong> تجارب عملاء حقيقيين يتحدثون عن جودة الفواكه والخضار.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Optimization Plan Banner -->
+        <section class="reveal">
+            <div class="bg-gradient-to-r from-brand-orange/20 to-navy-900 border border-brand-orange/30 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 shadow-lg shadow-brand-orange/10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-orange/10 blur-[50px] rounded-full"></div>
+                <div class="bg-brand-orange/20 p-4 rounded-full text-4xl relative z-10">⚙️</div>
+                <div class="relative z-10">
+                    <h3 class="text-brand-orange font-black text-xl mb-2">خطة تحسين الأداء المستمرة (Optimization)</h3>
+                    <p class="text-white text-base md:text-md leading-relaxed">
+                        يتم تحسين الحملات بشكل أسبوعي من خلال تحليل الإعلانات الأعلى أداءً، إيقاف الإعلانات الضعيفة، اختبار تصاميم جديدة <span class="text-brand-orange font-bold">(A/B Testing)</span>، وتحسين صفحات الهبوط لرفع معدل التحويل بأعلى كفاءة لمتجر Samo Alfakha.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-navy-900 border-t border-white/5 py-12 px-6 text-center mt-12">
+        <div class="container mx-auto space-y-6">
+            <img src="https://i.ibb.co/9Q4yt1p/file.jpg" alt="Richline Logo" class="h-16 w-auto mx-auto rounded-xl opacity-60 hover:opacity-100 transition-opacity">
+            <p class="text-slate-500 text-sm max-w-lg mx-auto leading-relaxed">
+                نحن نؤمن أن النجاح ليس صدفة، بل هو نتيجة استراتيجية دقيقة، محتوى مبدع، وتنفيذ احترافي.
+            </p>
+            <div class="pt-6 border-t border-white/5">
+                <p class="text-[10px] text-slate-600 font-bold tracking-[0.4em] uppercase">
+                    ALL RIGHTS RESERVED TO <span class="text-brand-orange">RICHLINE AGENCY</span> &copy; 2026
+                </p>
+            </div>
+        </div>
     </footer>
 
-  </div>
+    <script>
+        // Intersection Observer for smooth reveal animations on scroll
+        const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
 
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
 </body>
 </html>
